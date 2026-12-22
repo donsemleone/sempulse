@@ -66,7 +66,7 @@ The cat lives along the bottom of your monitors and has a mind of its own:
 - notices your mouse pointer, chases it and pounces when it gets close
 - can be picked up with the mouse and dropped onto any window
 
-Seven buttons on the panel choose its mood: let it decide, walk, sit, sleep, jump, puff up, or play with the pointer. Clicks pass through everything except the cat's own pixels, and it can be turned off in the settings.
+Seven buttons on the panel choose its mood: let it decide, walk, sit, sleep, jump, puff up, or play with the pointer. An eye button next to them hides the cat and brings it back. Clicks pass through everything except the cat's own pixels, and it can be turned off in the settings.
 
 ### Settings
 

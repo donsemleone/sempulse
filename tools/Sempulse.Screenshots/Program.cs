@@ -19,6 +19,7 @@ static class Program
         public void MoveDesktopIcons() { }
         public void UndoDesktopIcons() { }
         public void SetPetMode(string mode) { }
+        public void TogglePetHidden() { }
     }
 
     static readonly StatsSnapshot Stats = new(23, 9_400_000_000, 16_000_000_000, 41, 3_100_000_000, 8_000_000_000, 1_258_291, 48_128);
@@ -88,7 +89,7 @@ static class Program
         view.UpdateWeather(Weather);
         view.UpdateClock(Now);
         view.UpdateDesktopIcons(false, true, null);
-        view.UpdatePetMode(settings.PetMode);
+        view.UpdatePet(settings.PetMode, settings.PetHidden);
         return view;
     }
 

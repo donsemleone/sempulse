@@ -16,6 +16,7 @@ public interface IPanelActions
     void MoveDesktopIcons();
     void UndoDesktopIcons();
     void SetPetMode(string mode);
+    void TogglePetHidden();
 }
 
 // The panel's content in one of three shapes: horizontal bar, vertical bar or floating widget.
@@ -45,6 +46,7 @@ internal sealed class PanelView : Border
     readonly List<MediaGroupView> mediaGroups = [];
     Button moveButton = null!, undoButton = null!;
     readonly Dictionary<string, Button> petButtons = [];
+    Button? petToggle;
     FrameworkElement weatherBox = null!;
     LucideIcon weatherIcon = null!;
     TextBlock weatherTemp = null!, clock = null!;
@@ -337,12 +339,14 @@ internal sealed class PanelView : Border
         if (!settings.Pet) return icons;
         foreach (var (mode, icon, label) in PetButtons)
             petButtons[mode] = Ui.IconButton(icon, 15, label, () => actions.SetPetMode(mode), padding);
+        petToggle = Ui.IconButton("Eye", 15, "Kediyi gizle", actions.TogglePetHidden, padding);
+        Button[] buttons = [.. petButtons.Values, petToggle];
 
         Panel pets;
         if (widget)
         {
             pets = new UniformGrid { Columns = 4, Margin = new Thickness(18, 0, 0, 0) };
-            foreach (var button in petButtons.Values) { button.Margin = new Thickness(0, 0, 3, 3); pets.Children.Add(button); }
+            foreach (var button in buttons) { button.Margin = new Thickness(0, 0, 3, 3); pets.Children.Add(button); }
         }
         else if (vertical)
         {
@@ -354,13 +358,13 @@ internal sealed class PanelView : Border
                 Margin = new Thickness(0, 22, 0, 0),
                 MaxWidth = settings.Thickness - 6,
             };
-            foreach (var button in petButtons.Values) { button.Margin = new Thickness(1.5); pets.Children.Add(button); }
+            foreach (var button in buttons) { button.Margin = new Thickness(1.5); pets.Children.Add(button); }
         }
         else
         {
             pets = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(22, 0, 0, 0) };
-            foreach (var button in petButtons.Values) { button.Margin = new Thickness(3, 0, 0, 0); pets.Children.Add(button); }
-            petButtons.Values.First().Margin = new Thickness(0);
+            foreach (var button in buttons) { button.Margin = new Thickness(3, 0, 0, 0); pets.Children.Add(button); }
+            buttons[0].Margin = new Thickness(0);
         }
         pets.VerticalAlignment = VerticalAlignment.Center;
         var all = new StackPanel
@@ -383,10 +387,16 @@ internal sealed class PanelView : Border
             : "Masaüstü simgelerini ikinci ekrana taşı";
     }
 
-    public void UpdatePetMode(string mode)
+    public void UpdatePet(string mode, bool hidden)
     {
         foreach (var (name, button) in petButtons)
-            button.Foreground = name == mode ? Ui.PetActive : Ui.Primary;
+            button.Foreground = !hidden && name == mode ? Ui.PetActive : Ui.Primary;
+        if (petToggle is null) return;
+        string label = hidden ? "Kediyi göster" : "Kediyi gizle";
+        ((LucideIcon)petToggle.Content).Icon = hidden ? "EyeOff" : "Eye";
+        petToggle.Foreground = hidden ? Ui.PetActive : Ui.Primary;
+        petToggle.ToolTip = label;
+        System.Windows.Automation.AutomationProperties.SetName(petToggle, label);
     }
 
     // ---- Clock and weather ----------------------------------------------------------

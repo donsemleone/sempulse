@@ -66,7 +66,7 @@ Kedi monitörlerinin tabanında yaşar ve kendi kafasına göre takılır:
 - fare imlecini fark eder, peşinden koşar, yaklaşınca üstüne atlar
 - fareyle tutulup herhangi bir pencerenin üstüne bırakılabilir
 
-Paneldeki yedi düğme kedinin ruh halini seçer: kendi seçsin, yürüsün, otursun, uyusun, zıplasın, tüylerini kabartsın ya da imleçle oynasın. Tıklamalar kedinin kendi pikselleri dışında alttaki pencerelere geçer; kedi ayarlardan kapatılabilir.
+Paneldeki yedi düğme kedinin ruh halini seçer: kendi seçsin, yürüsün, otursun, uyusun, zıplasın, tüylerini kabartsın ya da imleçle oynasın. Yanlarındaki göz düğmesi kediyi gizler ve geri getirir. Tıklamalar kedinin kendi pikselleri dışında alttaki pencerelere geçer; kedi ayarlardan kapatılabilir.
 
 ### Ayarlar
 

@@ -20,6 +20,7 @@ public sealed record PanelSettings
     public MediaLayout MediaMode { get; init; } = MediaLayout.Separate;
     public bool Pet { get; init; } = true;
     public string PetMode { get; init; } = "auto";
+    public bool PetHidden { get; init; }
 
     [JsonIgnore] public bool Vertical => Position is BarEdge.Left or BarEdge.Right;
 

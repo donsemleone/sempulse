@@ -140,7 +140,7 @@ public partial class App : Application, IPanelActions
             return;
         }
 
-        var key = (settings with { PetMode = "" }, layout.EffectiveMode);
+        var key = (settings with { PetMode = "", PetHidden = false }, layout.EffectiveMode);
         if (viewKey != key)
         {
             view = new PanelView(settings, layout.EffectiveMode, this);
@@ -179,7 +179,7 @@ public partial class App : Application, IPanelActions
         view.UpdateMedia(media.State);
         view.UpdateWeather(lastWeather);
         view.UpdateDesktopIcons(iconState.Busy, iconState.CanUndo, iconState.LastCount);
-        view.UpdatePetMode(settings.PetMode);
+        view.UpdatePet(settings.PetMode, settings.PetHidden);
     }
 
     void ChangeSettings(Func<PanelSettings, PanelSettings> update)
@@ -262,7 +262,9 @@ public partial class App : Application, IPanelActions
         view?.UpdateDesktopIcons(state.Busy, state.CanUndo, state.LastCount);
     }
 
-    public void SetPetMode(string mode) => ChangeSettings(s => s with { PetMode = mode });
+    // Choosing a mood also brings a hidden cat back, so the button always has a visible effect.
+    public void SetPetMode(string mode) => ChangeSettings(s => s with { PetMode = mode, PetHidden = false });
+    public void TogglePetHidden() => ChangeSettings(s => s with { PetHidden = !s.PetHidden });
 
     void SyncPet()
     {
@@ -271,10 +273,10 @@ public partial class App : Application, IPanelActions
             pet.Stop();
             return;
         }
+        pet.SetHidden(isFullscreen || settings.PetHidden); // Before Start, so a hidden cat starts hidden.
         if (!pet.IsRunning) pet.Start();
         pet.SetMode(settings.PetMode);
-        pet.SetHidden(isFullscreen);
-        view?.UpdatePetMode(settings.PetMode);
+        view?.UpdatePet(settings.PetMode, settings.PetHidden);
     }
 
     // ---- Shutdown ---------------------------------------------------------------------------

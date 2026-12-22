@@ -25,7 +25,7 @@ public class SettingsTests
             var store = new SettingsStore(directory);
             Assert.Equal(new PanelSettings(), store.Load());
 
-            var saved = new PanelSettings { Mode = PanelMode.Widget, Position = BarEdge.Top, Thickness = 80, Pet = false, PetMode = "sleep" };
+            var saved = new PanelSettings { Mode = PanelMode.Widget, Position = BarEdge.Top, Thickness = 80, Pet = false, PetMode = "sleep", PetHidden = true };
             store.Save(saved);
             Assert.Equal(saved, store.Load());
             Assert.Contains("\"mode\": \"widget\"", File.ReadAllText(Path.Combine(directory, "settings.json")));

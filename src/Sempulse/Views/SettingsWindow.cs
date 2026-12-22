@@ -73,7 +73,7 @@ internal sealed class SettingsWindow : Window
                 [(BarEdge.Top, "Üst"), (BarEdge.Bottom, "Alt"), (BarEdge.Left, "Sol"), (BarEdge.Right, "Sağ")], value => s => s with { Position = value }));
         content.Children.Add(Choice("MEDYA KONTROLÜ", settings.MediaMode,
             [(MediaLayout.Separate, "Spotify ve diğer medya ayrı"), (MediaLayout.Unified, "Tek aktif medya")], value => s => s with { MediaMode = value }));
-        content.Children.Add(Choice("MASAÜSTÜ KEDİSİ", settings.Pet, [(true, "Açık"), (false, "Kapalı")], value => s => s with { Pet = value }));
+        content.Children.Add(Choice("MASAÜSTÜ KEDİSİ", settings.Pet, [(true, "Açık"), (false, "Kapalı")], value => s => s with { Pet = value, PetHidden = false }));
         content.Children.Add(Choice("WINDOWS İLE BAŞLAT", Autostart.IsEnabled, [(true, "Açık"), (false, "Kapalı")], SetAutostart));
         if (settings.Mode == PanelMode.Bar)
             content.Children.Add(Range("BAR KALINLIĞI", settings.Thickness, 40, 120, " PX", value => s => s with { Thickness = value }));

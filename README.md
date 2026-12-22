@@ -80,15 +80,17 @@ Sempulse is one process. On a typical desktop it uses about **100 MB of RAM** an
 
 ## Install
 
-1. Download `Sempulse-<version>-win-x64.zip` from the [latest release](https://github.com/donsemleone/sempulse/releases/latest).
-2. Unzip it anywhere, for example `C:\Apps\Sempulse`, and run `Sempulse.exe`. Nothing needs to be installed; .NET is included.
+1. Download `Sempulse-<version>-setup.exe` from the [latest release](https://github.com/donsemleone/sempulse/releases/latest).
+2. Run it and choose the folder. .NET is included. To update, run the newer setup; your settings are kept.
 3. Optional: open the settings (gear icon) and turn on **Start with Windows**.
 
-**Windows SmartScreen** may warn that the app is from an unknown publisher, because the download is not code signed. Choose **More info → Run anyway**. You can compare the zip with `SHA256SUMS.txt` from the same release, or build it yourself from source (below).
+**Portable:** prefer no installer? Download `Sempulse-<version>-win-x64.zip`, unzip it anywhere and run `Sempulse.exe`.
+
+**Windows SmartScreen** may warn that the app is from an unknown publisher, because the download is not code signed. Choose **More info → Run anyway**. You can compare the file with `SHA256SUMS.txt` from the same release, or build it yourself from source (below).
 
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit. The desktop icon buttons and the fullscreen move need a second monitor.
 
-To uninstall, turn off **Start with Windows**, close the app from its settings, and delete the folder. Settings live in `%LOCALAPPDATA%\Sempulse`.
+To uninstall, use **Settings → Apps** in Windows. For the portable version, turn off **Start with Windows**, close the app from its settings, and delete the folder. Settings live in `%LOCALAPPDATA%\Sempulse`.
 
 ## Privacy and security
 
@@ -96,7 +98,7 @@ To uninstall, turn off **Start with Windows**, close the app from its settings, 
 - **One network request:** the weather, from [Open-Meteo](https://open-meteo.com), with fixed Istanbul coordinates and no API key. Nothing about you or your PC is sent.
 - **Nothing listens.** Sempulse opens no ports and accepts no connections.
 - **Local only.** Song titles, window positions and desktop icon positions are read on your PC and never leave it.
-- **Small footprint on your system.** It writes only its own settings folder and, if you ask for it, one "start with Windows" entry under your user account. It never needs administrator rights.
+- **Small footprint on your system.** It writes only its own settings folder and, if you ask for it, one "start with Windows" entry under your user account. The installer adds a Start menu shortcut and an uninstall entry. The app never needs administrator rights; only the installer asks for them.
 
 Found a security issue? Please open a [private security advisory](https://github.com/donsemleone/sempulse/security/advisories/new) instead of a public issue.
 

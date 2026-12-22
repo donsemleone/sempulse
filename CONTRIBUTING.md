@@ -24,6 +24,7 @@ Only one instance runs at a time, so close the installed copy before running a d
 | `src/Sempulse/Views/` | The panel (built in code, one shape per layout) and the settings window. |
 | `src/Sempulse/Controls/` | Small building blocks: meters, sliding text, Lucide icons. |
 | `src/Sempulse/Pet/` | The desktop cat: a layered WinForms window on its own UI thread. |
+| `installer/` | Inno Setup script for the setup exe. |
 | `tests/Sempulse.Tests/` | xUnit tests for everything that does not need a live desktop. |
 | `tools/Sempulse.Screenshots/` | Renders the README images from the real panel code with demo data. |
 
@@ -44,4 +45,4 @@ This rewrites the PNG files in `docs/media/`.
 
 ## Releases
 
-Releases are built by GitHub Actions. Pushing a tag such as `v2.0.1` runs the tests, publishes a self-contained `Sempulse.exe`, zips it with the license files and attaches it and its SHA-256 checksum to a new GitHub release.
+Releases are built by GitHub Actions. Pushing a tag such as `v2.0.1` runs the tests, publishes a self-contained `Sempulse.exe`, zips it with the license files, builds the setup exe and attaches both with their SHA-256 checksums to a new GitHub release.

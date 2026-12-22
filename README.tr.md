@@ -80,15 +80,17 @@ Sempulse tek bir işlemdir. Sıradan bir masaüstünde yaklaşık **100 MB RAM**
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/donsemleone/sempulse/releases/latest) `Sempulse-<sürüm>-win-x64.zip` dosyasını indir.
-2. İstediğin bir klasöre, örneğin `C:\Apps\Sempulse`, çıkar ve `Sempulse.exe`'yi çalıştır. Kurulum gerekmez; .NET dosyanın içindedir.
+1. [Son sürümden](https://github.com/donsemleone/sempulse/releases/latest) `Sempulse-<sürüm>-setup.exe` dosyasını indir.
+2. Çalıştır ve kurulacak klasörü seç. .NET dosyanın içindedir. Güncellemek için yeni kurulum dosyasını çalıştırman yeterli; ayarların korunur.
 3. İsteğe bağlı: ayarları (dişli simgesi) açıp **Windows ile başlat** seçeneğini aç.
 
-İndirilen dosya kod imzalı olmadığı için **Windows SmartScreen** "bilinmeyen yayımcı" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** seçeneğine tıkla. Zip dosyasını aynı sürümdeki `SHA256SUMS.txt` ile karşılaştırabilir ya da uygulamayı kaynak koddan kendin derleyebilirsin (aşağıda).
+**Taşınabilir sürüm:** Kurulum istemiyorsan `Sempulse-<sürüm>-win-x64.zip` dosyasını indir, istediğin klasöre çıkar ve `Sempulse.exe`'yi çalıştır.
+
+İndirilen dosya kod imzalı olmadığı için **Windows SmartScreen** "bilinmeyen yayımcı" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** seçeneğine tıkla. Dosyayı aynı sürümdeki `SHA256SUMS.txt` ile karşılaştırabilir ya da uygulamayı kaynak koddan kendin derleyebilirsin (aşağıda).
 
 **Gereksinimler:** 64 bit Windows 10 (2004 veya sonrası) ya da Windows 11. Masaüstü simgesi düğmeleri ve tam ekranda taşınma için ikinci bir monitör gerekir.
 
-Kaldırmak için **Windows ile başlat** seçeneğini kapat, uygulamayı ayarlardan kapat ve klasörü sil. Ayarlar `%LOCALAPPDATA%\Sempulse` klasöründe durur.
+Kaldırmak için Windows'ta **Ayarlar → Uygulamalar** bölümünü kullan. Taşınabilir sürümde **Windows ile başlat** seçeneğini kapat, uygulamayı ayarlardan kapat ve klasörü sil. Ayarlar `%LOCALAPPDATA%\Sempulse` klasöründe durur.
 
 ## Gizlilik ve güvenlik
 
@@ -96,7 +98,7 @@ Kaldırmak için **Windows ile başlat** seçeneğini kapat, uygulamayı ayarlar
 - **Tek ağ isteği:** hava durumu, [Open-Meteo](https://open-meteo.com) üzerinden, sabit İstanbul koordinatlarıyla ve API anahtarı olmadan. Sen ya da bilgisayarın hakkında hiçbir bilgi gönderilmez.
 - **Hiçbir şey dinlemez.** Sempulse port açmaz, bağlantı kabul etmez.
 - **Her şey yerelde kalır.** Şarkı adları, pencere konumları ve masaüstü simgesi konumları bilgisayarında okunur ve dışarı çıkmaz.
-- **Sisteme dokunuşu küçüktür.** Yalnızca kendi ayar klasörüne ve, istersen, kullanıcı hesabının altındaki tek bir "Windows ile başlat" kaydına yazar. Yönetici izni hiç gerekmez.
+- **Sisteme dokunuşu küçüktür.** Yalnızca kendi ayar klasörüne ve, istersen, kullanıcı hesabının altındaki tek bir "Windows ile başlat" kaydına yazar. Kurulum dosyası Başlat menüsü kısayolu ve kaldırma kaydı ekler. Uygulama yönetici izni istemez; yalnızca kurulum dosyası ister.
 
 Bir güvenlik açığı bulursan lütfen herkese açık bir issue yerine [gizli güvenlik bildirimi](https://github.com/donsemleone/sempulse/security/advisories/new) aç.
 

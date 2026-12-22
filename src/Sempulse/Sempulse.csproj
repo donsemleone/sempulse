@@ -13,7 +13,7 @@
     <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <RootNamespace>Sempulse</RootNamespace>
     <AssemblyName>Sempulse</AssemblyName>
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
     <Product>Sempulse</Product>
     <Copyright>Copyright (c) 2026 donsemleone</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

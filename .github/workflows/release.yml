@@ -28,7 +28,16 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item LICENSE, THIRD-PARTY-NOTICES.md out/
           Compress-Archive -Path out/* -DestinationPath "dist/Sempulse-$version-win-x64.zip"
-          Get-FileHash dist/*.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+
+          # Inno Setup, pinned and checked, builds the setup exe.
+          $inno = "$env:RUNNER_TEMP/innosetup.exe"
+          Invoke-WebRequest https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe -OutFile $inno
+          if ((Get-FileHash $inno -Algorithm SHA256).Hash -ne "9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732") { throw "Inno Setup checksum mismatch" }
+          Start-Process $inno "/PORTABLE=1 /CURRENTUSER /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$env:RUNNER_TEMP\inno`"" -Wait
+          & "$env:RUNNER_TEMP/inno/ISCC.exe" /Q "/DAppVersion=$version" "/DSourceDir=$PWD\out" "/DOutputDir=$PWD\dist" installer/Sempulse.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+
+          Get-FileHash dist/*.zip, dist/*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
             Set-Content -Encoding ascii dist/SHA256SUMS.txt
 
       - name: Create release
